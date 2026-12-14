@@ -7,13 +7,12 @@
 **Group Members:** Gürkan Çağlayan, Berra Burat, Halil Akdeniz, İnci Karakoç, Buse Ormanlıoğlu  
 **Initial Capital:** TRY 1,000,000 (USD 20,358.89 at the 1 October 2026 close of 49.1186)  
 **Investment Period:** 1 October 2026 – 2 December 2026 (62 Calendar Days / 44 US Trading Days)  
-**Presentation Link:** https://gurkancaglayanop.github.io/man417-investment-project/  
 
 ---
 
 ## 1. Project Purpose and Investment Idea: Why "Picks and Shovels"?
 
-This report documents our hypothetical TRY 1,000,000 portfolio over two months. It matches our live presentation and follows six steps: analyze, value, decide, manage, evaluate, and defend. Every figure comes from a dated public source.
+This report documents our hypothetical TRY 1,000,000 portfolio over two months. It matches our presentation and follows six steps: analyze, value, decide, manage, evaluate, and defend. Every figure comes from a dated public source.
 
 Our core idea is the **picks-and-shovels strategy**. During the 1849 California Gold Rush, thousands dug for gold, and most found nothing. The steady winners sold them picks and shovels. Every miner had to buy tools first, whoever found the gold.
 
@@ -40,7 +39,7 @@ Our portfolio holds **one single stock and four ETFs**. An **ETF (Exchange-Trade
 | Robot Parts | **KOID** | ETF (US-listed, KraneShares) | 20% | ₺200,000 | $4,071.78 | $35.96 | 113.2307 | Motors, gears, sensors, and cameras for robots |
 | **Total** | **5 Assets** | **1 Stock + 4 ETFs (100% USD)** | **100%** | **₺1,000,000** | **$20,358.89** | — | — | **Five physical AI bottlenecks, HOLD** |
 
-*Note.* Source data: portfolio record (`dokumantasyon/veri/portfoy_baslangic_v2.csv`) and Yahoo Finance (2026b) 1 October 2026 closes. ETF details come from issuer pages (iShares, 2026; VanEck, 2026; First Trust, 2026; KraneShares, 2026).
+*Note.* Source data: Yahoo Finance (2026b) 1 October 2026 closing prices and USD/TRY close. ETF details come from issuer pages (iShares, 2026; VanEck, 2026; First Trust, 2026; KraneShares, 2026).
 
 An **expense ratio** is the yearly percentage fee an ETF charges to cover management costs. Below is what each holding does and why we bought it:
 
@@ -169,7 +168,7 @@ On **5 November**, SOXX dropped **−12.1%**—its worst day since March 2020—
 
 ## 8. Performance, Risk Measures, and Benchmark Comparison (1 October – 2 December 2026)
 
-Performance uses buy-and-hold math on Yahoo Finance daily closes (`fiyatlar.csv`) over 62 calendar days (44 US trading days / 43 daily returns) (Yahoo Finance, 2026b).
+Performance uses buy-and-hold math on Yahoo Finance daily closes over 62 calendar days (44 US trading days / 43 daily returns) (Yahoo Finance, 2026b).
 
 **Dual-Currency Return:** Because TRY 1,000,000 went into dollars on 1 October, we report both USD and TRY results. In USD, our portfolio fell **−17.45%** (USD 20,358.89 to **USD 16,806.69**). USD/TRY rose **+3.54%** (49.12 to 50.86), softening our TRY loss to **−14.53%** (TRY 1,000,000 to **TRY 854,713**). Asset prices drove the loss; a stronger dollar cushioned TRY return by 2.92 percentage points.
 
@@ -184,9 +183,9 @@ Performance uses buy-and-hold math on Yahoo Finance daily closes (`fiyatlar.csv`
 | KOID | $35.96 | $33.66 | −6.4% | −3.1% | $3,811.35 | ₺193,828 | 22.7% |
 | **Total** | — | — | **−17.45%** | **−14.53%** | **$16,806.69** | **₺854,713** | **100.0%** |
 
-*Note.* Source data: Yahoo Finance (2026b) daily closes (`fiyatlar.csv`); USD/TRY 49.1186 on 1 Oct and 50.8555 on 2 Dec 2026. Values and weights use exact unit counts.
+*Note.* Source data: Yahoo Finance (2026b) daily closes; USD/TRY 49.1186 on 1 Oct and 50.8555 on 2 Dec 2026. Values and weights use exact unit counts.
 
-**Risk Measures:** Against **SPY** (an S&P 500 ETF) with a 4.03% risk-free rate (US 13-week T-bill, `^IRX`, 30 September), annualized volatility hit **49.7%** (S&P 500: **23.1%**). Realized beta was **1.90**, close to our 2.0 forecast. Maximum drawdown reached **−28.4%** (6 October peak USD 21,019 to 20 November trough USD 15,055; S&P 500: **−11.5%**). The **Sharpe ratio**—excess return over the risk-free rate per unit of volatility—was **−2.09** (S&P 500: **−0.91**). With only 44 trading days, these annualized ratios carry weak statistical power.
+**Risk Measures:** Against **SPY** (an S&P 500 ETF) with a 4.03% risk-free rate (US 13-week T-bill, ^IRX, 30 September), annualized volatility hit **49.7%** (S&P 500: **23.1%**). Realized beta was **1.90**, close to our 2.0 forecast. Maximum drawdown reached **−28.4%** (6 October peak USD 21,019 to 20 November trough USD 15,055; S&P 500: **−11.5%**). The **Sharpe ratio**—excess return over the risk-free rate per unit of volatility—was **−2.09** (S&P 500: **−0.91**). With only 44 trading days, these annualized ratios carry weak statistical power.
 
 **Table 7.** *Benchmark and Alternative Comparison in Turkish Lira (1 October – 2 December 2026, Capital TRY 1,000,000)*
 
@@ -233,7 +232,7 @@ Most macro calls matched the direction of events. Because US 10-year yields fell
 ## 10. Data Sources, Methodology, and Transparency
 
 Every figure in this report and in our 17-slide deck traces to a dated public source:
-- **Prices and FX:** `dokumantasyon/veri/fiyatlar.csv` and `portfoy_baslangic_v2.csv` hold Yahoo Finance daily closes (30 September – 2 December 2026) for our five assets, SPY, USD/TRY, EUR/TRY, BIST 100, gold, and `^IRX`. Pre-entry 12-month and 5-year series also come from Yahoo Finance. Technical averages (50/200-day SMA) and 14-day RSI use Investing.com daily closes (2 January – 2 December 2026).
+- **Prices and FX:** Yahoo Finance daily closes (30 September – 2 December 2026) provide the series for our five assets, SPY, USD/TRY, EUR/TRY, BIST 100, gold, and the US 13-week Treasury bill (^IRX). Pre-entry 12-month and 5-year series also come from Yahoo Finance. Technical averages (50/200-day SMA) and 14-day RSI use Investing.com daily closes (2 January – 2 December 2026).
 - **Corporate, Macro, and Event Sources:** ASML and peer financials come strictly from pre-30 September US GAAP SEC filings (Form 6-K and 8-K), plus ASML's 14 October Q3 filing. Macro figures come from TÜİK, CBRT, ENAG, BEA, BLS, the Federal Reserve, Tradeweb, and the US Treasury. ETF details come from issuer pages and Charles Schwab (30 September 2026); sell-off catalysts come from dated reports (24/7 Wall St, MarketWatch via Morningstar, Utility Dive).
 - **Controls:** Entry sections (Sections 1–5) use only data published by 30 September 2026. Each Decision Log row uses only facts known on its date. Period-end sections (Sections 6–9) reflect the 2 December close. External **data**, our **calculations**, and explicit **assumptions** (ASML 2026 forward P/E; pre-tax TL deposit interest) stay clearly separated.
 
@@ -319,7 +318,7 @@ Yahoo Finance. (2026b). *Historical daily closing prices (ASML, SOXX, NLR, GRID,
 
 ## Appendix A: Investment Decision Log (1 October – 2 December 2026)
 
-*Note.* Per project guidelines (`dokumantasyon/odev-belgesi.docx`), the Investment Decision Log is placed in Appendix A and excluded from the body word count.
+*Note.* Per project guidelines, the Investment Decision Log is placed in Appendix A and excluded from the body word count.
 
 ### Summary Table
 

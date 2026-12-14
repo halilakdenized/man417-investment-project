@@ -7,13 +7,12 @@
 **Grup Üyeleri:** Gürkan Çağlayan, Berra Burat, Halil Akdeniz, İnci Karakoç, Buse Ormanlıoğlu  
 **Başlangıç Sermayesi:** ₺1.000.000 (1 Ekim 2026 kapanış kuru 49,1186 ile $20.358,89)  
 **Yatırım Dönemi:** 1 Ekim 2026 – 2 Aralık 2026 (62 Takvim Günü / 44 ABD İşlem Günü)  
-**Sunum Bağlantısı:** https://gurkancaglayanop.github.io/man417-investment-project/  
 
 ---
 
 ## 1. Projenin Amacı ve Yatırım Fikri: Neden "Kazma ve Kürek"?
 
-Bu rapor, ₺1.000.000 tutarındaki varsayımsal portföyümüzü iki aylık dönem boyunca belgeler. Canlı sunumumuzla birebir uyumludur ve altı adımı izler: analiz et, değerle, karar ver, yönet, değerlendir ve savun. Her rakam, yayın tarihi belli bir kamuya açık kaynaktan gelir.
+Bu rapor, ₺1.000.000 tutarındaki varsayımsal portföyümüzü iki aylık dönem boyunca belgeler. Sunumumuzla birebir uyumludur ve altı adımı izler: analiz et, değerle, karar ver, yönet, değerlendir ve savun. Her rakam, yayın tarihi belli bir kamuya açık kaynaktan gelir.
 
 Temel fikrimiz **kazma-kürek stratejisi**dir (picks-and-shovels). 1849 Kaliforniya Altına Hücum döneminde binlerce kişi altın aradı ve çoğu hiçbir şey bulamadı. İstikrarlı kazananlar ise onlara kazma ve kürek satanlar oldu. Altını kimin bulduğundan bağımsız olarak her madenci önce alet almak zorundaydı.
 
@@ -40,7 +39,7 @@ Portföyümüz **bir tekil hisse ve dört ETF** içerir. **ETF (Borsa Yatırım 
 | Robot Parçaları | **KOID** | ETF (ABD borsası, KraneShares) | %20 | ₺200.000 | $4.071,78 | $35,96 | 113,2307 | Robotlar için motor, dişli, sensör ve kameralar |
 | **Toplam** | **5 Varlık** | **1 Hisse + 4 ETF (%100 USD)** | **%100** | **₺1.000.000** | **$20.358,89** | — | — | **Beş fiziksel YZ darboğazı, HOLD** |
 
-*Not.* Kaynak veri: portföy kaydı (`dokumantasyon/veri/portfoy_baslangic_v2.csv`) ve Yahoo Finance (2026b) 1 Ekim 2026 kapanışları. ETF ayrıntıları fon ihraççı sayfalarından alınmıştır (iShares, 2026; VanEck, 2026; First Trust, 2026; KraneShares, 2026).
+*Not.* Kaynak veri: Yahoo Finance (2026b) 1 Ekim 2026 kapanış fiyatları ve USD/TRY kapanışı. ETF ayrıntıları fon ihraççı sayfalarından alınmıştır (iShares, 2026; VanEck, 2026; First Trust, 2026; KraneShares, 2026).
 
 **Gider oranı (expense ratio)**, bir ETF'nin yönetim masraflarını karşılamak için kestiği yıllık yüzdelik ücrettir. Aşağıda her bir varlığın ne yaptığı ve onu neden aldığımız özetlenmiştir:
 
@@ -169,7 +168,7 @@ Dört sert düşüş, yalnızca o tarihte kamuya açık olan bilgilerle bu kural
 
 ## 8. Performans, Risk Ölçüleri ve Kıyaslama (1 Ekim – 2 Aralık 2026)
 
-Performans, 62 takvim günü (44 ABD işlem günü / 43 günlük getiri) boyunca Yahoo Finance günlük kapanışları (`fiyatlar.csv`) üzerinde al-tut hesabıyla ölçüldü (Yahoo Finance, 2026b).
+Performans, 62 takvim günü (44 ABD işlem günü / 43 günlük getiri) boyunca Yahoo Finance günlük kapanışları üzerinde al-tut hesabıyla ölçüldü (Yahoo Finance, 2026b).
 
 **Çift Para Birimli Getiri:** ₺1.000.000 tutarındaki sermaye 1 Ekim'de dolara geçtiği için hem USD hem TL sonuçlarını raporluyoruz. Dolar bazında portföyümüz **−%17,45** geriledi ($20.358,89'dan **$16.806,69**'a). USD/TRY **+%3,54** yükselerek (49,12'den 50,86'ya) TL kaybımızı **−%14,53**'e yumuşattı (₺1.000.000'den **₺854.713**'e). Kaybın kaynağı varlık fiyatları oldu; güçlenen dolar ise TL getirisini 2,92 yüzde puan destekledi.
 
@@ -184,9 +183,9 @@ Performans, 62 takvim günü (44 ABD işlem günü / 43 günlük getiri) boyunca
 | KOID | $35,96 | $33,66 | −%6,4 | −%3,1 | $3.811,35 | ₺193.828 | %22,7 |
 | **Toplam** | — | — | **−%17,45** | **−%14,53** | **$16.806,69** | **₺854.713** | **%100,0** |
 
-*Not.* Kaynak veri: Yahoo Finance (2026b) günlük kapanışları (`fiyatlar.csv`); USD/TRY 1 Ekim'de 49,1186 ve 2 Aralık 2026'da 50,8555. Değerler ve ağırlıklar tam adet sayılarıyla hesaplanmıştır.
+*Not.* Kaynak veri: Yahoo Finance (2026b) günlük kapanışları; USD/TRY 1 Ekim'de 49,1186 ve 2 Aralık 2026'da 50,8555. Değerler ve ağırlıklar tam adet sayılarıyla hesaplanmıştır.
 
-**Risk Ölçüleri:** **SPY** (bir S&P 500 ETF'si) ve %4,03 risksiz faiz oranına (ABD 13 haftalık Hazine bonosu, `^IRX`, 30 Eylül) göre yıllıklandırılmış volatilite **%49,7** oldu (S&P 500: **%23,1**). Gerçekleşen beta **1,90** ile 2,0 tahminimize yakın çıktı. Maksimum düşüş **−%28,4** seviyesine ulaştı (6 Ekim zirvesi $21.019'dan 20 Kasım dibi $15.055'e; S&P 500: **−%11,5**). Risksiz faizin üzerindeki getiriyi birim volatiliteye bölen **Sharpe oranı** **−2,09** olarak gerçekleşti (S&P 500: **−0,91**). Yalnızca 44 işlem günüyle bu yıllıklandırılmış oranların istatistiksel gücü zayıftır.
+**Risk Ölçüleri:** **SPY** (bir S&P 500 ETF'si) ve %4,03 risksiz faiz oranına (ABD 13 haftalık Hazine bonosu, ^IRX, 30 Eylül) göre yıllıklandırılmış volatilite **%49,7** oldu (S&P 500: **%23,1**). Gerçekleşen beta **1,90** ile 2,0 tahminimize yakın çıktı. Maksimum düşüş **−%28,4** seviyesine ulaştı (6 Ekim zirvesi $21.019'dan 20 Kasım dibi $15.055'e; S&P 500: **−%11,5**). Risksiz faizin üzerindeki getiriyi birim volatiliteye bölen **Sharpe oranı** **−2,09** olarak gerçekleşti (S&P 500: **−0,91**). Yalnızca 44 işlem günüyle bu yıllıklandırılmış oranların istatistiksel gücü zayıftır.
 
 **Tablo 7.** *Türk Lirası Bazında Endeks ve Alternatif Yatırım Karşılaştırması (1 Ekim – 2 Aralık 2026, Sermaye ₺1.000.000)*
 
@@ -233,7 +232,7 @@ Makro öngörülerimizin çoğu yön olarak tuttu. Çipler en sert düşüşü y
 ## 10. Veri Kaynakları, Metodoloji ve Şeffaflık
 
 Bu rapordaki ve 17 slaytlık sunumumuzdaki her rakam, yayın tarihi belli bir kamuya açık kaynağa dayanır:
-- **Fiyatlar ve Kurlar:** `dokumantasyon/veri/fiyatlar.csv` ve `portfoy_baslangic_v2.csv`, beş varlığımız, SPY, USD/TRY, EUR/TRY, BIST 100, altın ve `^IRX` için Yahoo Finance günlük kapanışlarını (30 Eylül – 2 Aralık 2026) içerir. Giriş öncesi 12 aylık ve 5 yıllık seriler de Yahoo Finance kaynaklıdır. Teknik ortalamalar (50/200 günlük SMA) ve 14 günlük RSI, Investing.com günlük kapanışlarını (2 Ocak – 2 Aralık 2026) kullanır.
+- **Fiyatlar ve Kurlar:** Beş varlığımız, SPY, USD/TRY, EUR/TRY, BIST 100, altın ve ABD 13 haftalık Hazine bonosu (^IRX) için 30 Eylül – 2 Aralık 2026 arası Yahoo Finance günlük kapanışları kullanılmıştır. Giriş öncesi 12 aylık ve 5 yıllık seriler de Yahoo Finance kaynaklıdır. Teknik ortalamalar (50/200 günlük SMA) ve 14 günlük RSI, Investing.com günlük kapanışlarını (2 Ocak – 2 Aralık 2026) kullanır.
 - **Şirket, Makro ve Olay Kaynakları:** ASML ve emsal finansalları yalnızca 30 Eylül öncesi ABD GAAP SEC bildirimlerinden (Form 6-K ve 8-K) ve ASML'nin 14 Ekim 3. çeyrek bildiriminden gelir. Makro veriler TÜİK, TCMB, ENAG, BEA, BLS, Federal Reserve, Tradeweb ve ABD Hazinesi'nden alınmıştır. ETF ayrıntıları ihraççı sayfaları ve Charles Schwab'dan (30 Eylül 2026); satış dalgası katalizörleri tarihli haber kaynaklarından (24/7 Wall St, MarketWatch / Morningstar, Utility Dive) derlenmiştir.
 - **Kontroller:** Kuruluş bölümleri (Bölüm 1–5) yalnızca 30 Eylül 2026'ya kadar yayımlanmış verileri kullanır. Karar Günlüğü'ndeki her satır yalnızca kendi tarihinde bilinen bilgileri içerir. Dönem sonu bölümleri (Bölüm 6–9) 2 Aralık kapanışını yansıtır. Dış **veriler**, kendi **hesaplamalarımız** ve açık **varsayımlar** (ASML 2026 ileri F/K; vergi öncesi TL mevduat faizi) birbirinden net biçimde ayrılmıştır.
 
@@ -319,7 +318,7 @@ Yahoo Finance. (2026b). *Historical daily closing prices (ASML, SOXX, NLR, GRID,
 
 ## Ek A: Yatırım Karar Günlüğü (1 Ekim – 2 Aralık 2026)
 
-*Not.* Proje yönergesine (`dokumantasyon/odev-belgesi.docx`) uygun olarak Yatırım Karar Günlüğü Ek A bölümüne yerleştirilmiş ve gövde kelime sayımının dışında tutulmuştur.
+*Not.* Proje yönergesine uygun olarak Yatırım Karar Günlüğü Ek A bölümüne yerleştirilmiş ve gövde kelime sayımının dışında tutulmuştur.
 
 ### Özet Tablo
 
