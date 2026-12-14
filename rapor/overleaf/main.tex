@@ -1,0 +1,535 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding & Basic Typography (Overleaf pdfLaTeX compatible) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+
+% Safe UTF-8 support for Turkish letters in pdfLaTeX
+\DeclareUnicodeCharacter{011E}{\u{G}}
+\DeclareUnicodeCharacter{011F}{\u{g}}
+\DeclareUnicodeCharacter{0130}{\.{I}}
+\DeclareUnicodeCharacter{0131}{\i}
+\DeclareUnicodeCharacter{015E}{\c{S}}
+\DeclareUnicodeCharacter{015F}{\c{s}}
+
+% --- Layout & Spacing ---
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+
+% --- Graphics, Colors & Headers ---
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{hured}{HTML}{C8102E}
+\definecolor{darkgray}{HTML}{222222}
+\definecolor{mutedgray}{HTML}{555555}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{mutedgray}MAN 417 -- Investment Management Final Project Report}
+\fancyhead[R]{\small\color{mutedgray}Hacettepe University}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Section Titles (Clean & Basic) ---
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{darkgray}}{\thesection.}{0.5em}{}[\vspace{2pt}{\color{hured}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{darkgray}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- Tables, Lists & Links ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\renewcommand{\theadfont}{\bfseries}
+\renewcommand{\theadalign}{bc}
+
+% APA 7 Reference entry helper
+\newcommand{\apaitem}[1]{\par\noindent\hangindent=1.27cm\hangafter=1 #1\par\vspace{3pt}}
+
+% Table caption & note helpers (kept inside table float with table body)
+\newcommand{\tabletitle}[2]{\noindent\textbf{#1.} \textit{#2}\par\vspace{4pt}}
+\newcommand{\tablenote}[1]{\vspace{4pt}\par\noindent\footnotesize\textit{Note.} #1\normalsize}
+
+\begin{document}
+
+% ============================================================================
+% COVER PAGE
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.6cm}
+
+    % Official Hacettepe University Emblem
+    \includegraphics[height=3.0cm]{assets/hacettepe-logo.png}\par
+    \vspace{0.5cm}
+
+    {\large\bfseries\color{darkgray} HACETTEPE UNIVERSITY\par}
+    \vspace{0.15cm}
+    {\normalsize\color{mutedgray} Department of Business Administration\par}
+
+    \vspace{0.9cm}
+    {\color{hured}\rule{\textwidth}{1.2pt}}
+    \vspace{0.7cm}
+
+    {\small\bfseries\color{hured} MAN 417 -- INVESTMENT MANAGEMENT FINAL PROJECT REPORT\par}
+    \vspace{0.4cm}
+    {\LARGE\bfseries\color{darkgray} Picks and Shovels for AI:\par}
+    \vspace{0.15cm}
+    {\Large\color{darkgray} Building, Managing, and Evaluating an Aggressive Growth Portfolio\par}
+
+    \vspace{0.7cm}
+    {\color{hured}\rule{\textwidth}{1.2pt}}
+    \vspace{1.2cm}
+
+    {\singlespacing\renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{@{} l L{11.3cm} @{}}
+        \textbf{Course:} & MAN 417 -- Investment Management \\
+        \textbf{Department:} & Hacettepe University, Department of Business Administration \\
+        \textbf{Group Members:} & Gürkan Çağlayan, Berra Burat, Halil Akdeniz, İnci Karakoç, Buse Ormanlıoğlu \\
+        \textbf{Initial Capital:} & TRY 1,000,000 (USD 20,358.89 at 1 October 2026 close of 49.1186) \\
+        \textbf{Investment Period:} & 1 October 2026 -- 2 December 2026 (62 Calendar Days / 44 US Trading Days) \\
+        \textbf{Presentation Link:} & {\small\url{https://gurkancaglayanop.github.io/man417-investment-project/}} \\
+    \end{tabular}}
+
+    \vfill
+    {\normalsize\color{mutedgray} Ankara, December 2026\par}
+\end{titlepage}
+
+\setcounter{page}{1}
+
+% ============================================================================
+% SECTION 1
+% ============================================================================
+\section{Project Purpose and Investment Idea: Why ``Picks and Shovels''?}
+
+This report documents our hypothetical TRY 1,000,000 portfolio over two months. It matches our live presentation and follows six steps: analyze, value, decide, manage, evaluate, and defend. Every figure comes from a dated public source.
+
+Our core idea is the \textbf{picks-and-shovels strategy}. During the 1849 California Gold Rush, thousands dug for gold, and most found nothing. The steady winners sold them picks and shovels. Every miner had to buy tools first, whoever found the gold.
+
+The same race is underway in artificial intelligence (AI) today. Hundreds of firms build AI models. Nobody knows which single software company will win in five years. Instead of picking one winner, we bought the physical suppliers every AI builder must pay. Wherever AI runs, it needs four physical inputs: \textbf{chip machines, chips, electricity generation and delivery, and robot parts}.
+
+Our objective is long-term capital growth over five years or more. We chose a thematic \textbf{Growth + Aggressive} buy-and-hold strategy. On 1 October 2026, we split TRY 1,000,000 equally across five US-listed holdings (20\%, or TRY 200,000 each): one stock (\textbf{ASML}) and four exchange-traded funds (\textbf{SOXX, NLR, GRID, KOID}). Between 1 October and 2 December 2026, we made no trades, no weight changes, no move to cash, and no hedge. Our only decision was \textbf{HOLD}.
+
+Two deliberate choices shaped this design. First, \textbf{we avoided data-center buildings}. Power grid delays hit those buildings first. On 3 August 2026, Texas paused pending data-center grid connections for review (Utility Dive, 2026). Second, we did not expect faster AI software to cut hardware demand. Under the \textbf{Jevons paradox}, more efficient steam engines raised total coal use rather than lowering it. We expect wider AI use to expand infrastructure demand in the same way.
+
+% ============================================================================
+% SECTION 2
+% ============================================================================
+\section{Portfolio Strategy and Asset Breakdown}
+
+Our portfolio holds \textbf{one single stock and four ETFs}. An \textbf{ETF (Exchange-Traded Fund)} is a basket of stocks that trades on a stock exchange like a single share. Buying an ETF spreads money across dozens of firms in one trade. This lowers company-specific risk---the risk that one firm fails on its own---at a low annual cost. We chose a single stock only where one firm holds a true monopoly.
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 1}{Initial Portfolio Allocation on 1 October 2026 (USD/TRY = 49.1186; Total = TRY 1,000,000 / USD 20,358.89)}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} L{1.45cm} l L{2.25cm} r r r r r Y @{}}
+\toprule
+\textbf{Role} & \textbf{Ticker} & \textbf{Type \& Market} & \textbf{Wt.} & \textbf{TRY Amt.} & \textbf{USD Amt.} & \textbf{1 Oct} & \textbf{Units} & \textbf{Core Reason} \\
+\midrule
+Machines & \textbf{ASML} & Stock (Nasdaq, NL) & 20\% & 200,000 & \$4,071.78 & \$1,808.49 & 2.2515 & Only maker of top EUV chip machines \\
+Chips & \textbf{SOXX} & ETF (US, iShares) & 20\% & 200,000 & \$4,071.78 & \$192.11 & 21.1950 & 30 large chip firms in one basket \\
+Power & \textbf{NLR} & ETF (US, VanEck) & 20\% & 200,000 & \$4,071.78 & \$102.75 & 39.6280 & Nuclear power and uranium for steady electricity \\
+Power Grid & \textbf{GRID} & ETF (US, First Trust) & 20\% & 200,000 & \$4,071.78 & \$178.80 & 22.7728 & Cables, transformers, grids, and cooling \\
+Robot Parts & \textbf{KOID} & ETF (US, KraneShares) & 20\% & 200,000 & \$4,071.78 & \$35.96 & 113.2307 & Motors, gears, sensors, and cameras for robots \\
+\midrule
+\textbf{Total} & \textbf{5 Assets} & \textbf{1 Stock + 4 ETFs (100\% USD)} & \textbf{100\%} & \textbf{1,000,000} & \textbf{\$20,358.89} & --- & --- & \textbf{Five physical AI bottlenecks, HOLD} \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: portfolio record (\texttt{dokumantasyon/veri/portfoy\_baslangic\_v2.csv}) and Yahoo Finance (2026b) 1 October 2026 closes. ETF details come from issuer pages (iShares, 2026; VanEck, 2026; First Trust, 2026; KraneShares, 2026).}
+\end{table}
+
+An \textbf{expense ratio} is the yearly percentage fee an ETF charges to cover management costs. Below is what each holding does and why we bought it:
+
+\begin{enumerate}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{ASML (ASML Holding N.V., 20\%):} ASML is a Dutch firm traded in US dollars on Nasdaq. It is the sole maker of \textbf{EUV (Extreme Ultraviolet)} lithography machines---the systems needed to print advanced AI chips (Tom's Hardware, 2026). Because no competitor builds EUV tools, we bought the stock directly. Its fund fee is 0\%.
+    \item \textbf{SOXX (iShares Semiconductor ETF, 20\%):} SOXX tracks the NYSE Semiconductor Index and holds 30 large chipmakers, including Nvidia, AMD, Broadcom, and Micron (iShares, 2026). Its expense ratio is 0.33\%. SOXX gives chip exposure without betting on one designer. ASML also sits inside SOXX at a small weight, which creates minor overlap.
+    \item \textbf{NLR (VanEck Uranium and Nuclear ETF, 20\%):} NLR holds uranium miners and nuclear power operators (VanEck, 2026). Its expense ratio is 0.52\%. AI data centers need continuous electricity around the clock, and nuclear power provides steady baseload supply.
+    \item \textbf{GRID (First Trust Smart Grid Infrastructure ETF, 20\%):} GRID holds cable, transformer, grid, and cooling firms such as Schneider Electric, ABB, and Eaton (First Trust, 2026). Its expense ratio is 0.56\%. Power must reach data centers reliably. Together, NLR and GRID place \textbf{40\% of our capital in power}. This concentration is deliberate because electricity is AI's tightest physical limit.
+    \item \textbf{KOID (KraneShares Humanoid Robotics ETF, 20\%):} KOID holds firms making motors, gears, sensors, and cameras for humanoid robots (KraneShares, 2026). Its net expense ratio is 0.69\%. KOID is our most speculative piece because robot demand is still early. On 30 September 2026, over 40\% of KOID was in Asia and 25\% in China alone (Charles Schwab, 2026), creating clear regional risk.
+\end{enumerate}
+
+We used equal 20\% weights because we cannot predict which bottleneck will lead next. Under our equity growth mandate, we hold no bonds (fixed-income securities) and no direct commodity contracts.
+
+% ============================================================================
+% SECTION 3
+% ============================================================================
+\section{Pre-Entry Risk-Return Profile (30 September 2026)}
+
+Every investment choice weighs return against risk. Before buying on 1 October, we measured this basket over the prior 12 months (30 September 2025 -- 30 September 2026) using Yahoo Finance daily adjusted USD closes (Yahoo Finance, 2026a).
+
+Four metrics describe our risk. \textbf{Volatility} is the annualized standard deviation of daily returns; it shows how much prices swing in a year. \textbf{Beta} measures sensitivity to the broad market; a beta of 2.0 means a 1\% US market move causes roughly a 2\% portfolio move. \textbf{Maximum drawdown} is the worst percentage fall from a peak to a trough. \textbf{Correlation} runs from $-1$ to $+1$ and shows how closely assets move together.
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 2}{Pre-Entry 12-Month Risk-Return Profile (30 September 2025 -- 30 September 2026, USD, Equal Weights)}
+{\small\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{@{} Y r r r r @{}}
+\toprule
+\textbf{Asset / Index} & \makecell[r]{\textbf{Annualized}\\\textbf{Volatility}} & \makecell[r]{\textbf{12-Month Return}\\\textbf{(incl. Dividends)}} & \makecell[r]{\textbf{Maximum}\\\textbf{Drawdown}} & \makecell[r]{\textbf{Beta vs.}\\\textbf{S\&P 500}} \\
+\midrule
+ASML & 47\% & --- & --- & --- \\
+SOXX & 46\% & --- & --- & --- \\
+NLR & 44\% & --- & --- & --- \\
+KOID & 29\% & --- & --- & --- \\
+GRID & 24\% & --- & --- & --- \\
+Simple Average (5 Assets) & 38\% & --- & --- & --- \\
+\textbf{Our Portfolio (Equal-Weight)} & \textbf{33\%} & \textbf{+36\%} & \textbf{$-$20\%} & \textbf{2.0} \\
+Nasdaq 100 & 20\% & --- & --- & --- \\
+S\&P 500 & 13\% & +16\% & $-$9\% & 1.0 \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: Yahoo Finance (2026a) daily adjusted USD closes. Portfolio volatility, return, drawdown, beta, and average pairwise correlation (0.73) are our calculations.}
+\end{table}
+
+The five assets averaged 38\% volatility, while the combined portfolio swung 33\% a year. Calmer sleeves---GRID (24\%) and KOID (29\%)---lowered total volatility slightly. Still, 33\% is about \textbf{2.5 times the S\&P 500's 13\%}, and beta was 2.0. The prior-year reward was +36\% (with dividends) versus +16\% for the S\&P 500, with a $-$20\% maximum drawdown (S\&P 500: $-$9\%).
+
+Our biggest pre-entry warning was an \textbf{average pairwise correlation of 0.73}. A score near 1 means the holdings move together. Diversification was limited because all five depended on the same AI cycle. We accepted this unhedged risk openly for a 5+ year horizon.
+
+% ============================================================================
+% SECTION 4
+% ============================================================================
+\section{Initial Macroeconomic Environment and Market Choice (30 September 2026)}
+
+Before choosing a market, we compared Türkiye and the United States on five indicators. To avoid \textbf{look-ahead bias}---using data not yet public at the decision date---we used only releases published on or before 30 September 2026. Publication date is the strict rule. Türkiye's July unemployment (8.1\%) came out on 31 August and enters the table; August data came out in October and does not.
+
+\textbf{Gross Domestic Product (GDP)} measures total economic growth. The \textbf{Consumer Price Index (CPI)} measures annual consumer inflation.
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 3}{Latest Macroeconomic Data on 30 September 2026: Türkiye vs. the US}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} L{2.3cm} L{2.4cm} L{3.4cm} L{2.6cm} Y @{}}
+\toprule
+\textbf{Indicator} & \textbf{Türkiye} & \textbf{Pub. Date \& Source} & \textbf{United States} & \textbf{Pub. Date \& Source} \\
+\midrule
+GDP Growth (Q2) & 2.3\% (YoY) & 3 Sep 2026 (TÜİK, 2026c) & 2.2\% (QoQ ann.) & 30 Sep 2026 (BEA, 2026a) \\
+Inflation (Aug CPI) & 31.5\% \textit{(ENAG: 49\%)} & 3 Sep 2026 (TÜİK, 2026b; ENAG, 2026) & 3.4\% & 11 Sep 2026 (BLS, 2026b) \\
+Policy Rate & 37\% & 10 Sep 2026 (CBRT, 2026a) & 3.75\%--4.00\% & 16 Sep 2026 (Fed, 2026a) \\
+Unemployment & 8.1\% (Jul) & 31 Aug 2026 (TÜİK, 2026a) & 4.1\% (Aug) & 4 Sep 2026 (BLS, 2026a) \\
+Currency / Yield (1Y) & Lira $-$15\% vs. USD & 30 Sep 2026 (Yahoo Finance, 2026a) & Dollar +3.8\%; 10Y Yield 5.3\% & 30 Sep 2026 (Yahoo Finance, 2026a; Tradeweb, 2026) \\
+\bottomrule
+\end{tabularx}}
+\tablenote{All figures reflect releases published on or before 30 September 2026. Fed = Board of Governors of the Federal Reserve System.}
+\end{table}
+
+Growth was similar in both countries (2.3\% vs. 2.2\%). The real gap lay in inflation, currency stability, and interest rates. Official Turkish inflation was 31.5\%, while independent economists at ENAG measured 49\% for August (ENAG, 2026). The lira lost 15\% against the dollar in one year. The Central Bank of the Republic of Türkiye (CBRT) held its policy rate at 37\% (CBRT, 2026a), yet a five-year plan in lira remains a currency bet. Local shocks---fund collapses, political turmoil, and sudden rule changes---added further instability.
+
+Stock returns backed this view. Over the 12 months to 30 September 2026 (price only, USD), the \textbf{Nasdaq 100 rose +23\%} and the \textbf{S\&P 500 rose +14\%}, while \textbf{BIST 100 fell $-$8\%} after a sharp September drop (Yahoo Finance, 2026a). In lira, BIST 100 rose just +8.5\%, a real loss against 31.5\% inflation. Over five years (from 30 September 2021), BIST 100 rose 8.5 times in lira but only +54\% in dollars. Most of the nominal rise was lira depreciation.
+
+The US had the opposite issue: money kept its value, but credit was expensive. The Federal Reserve raised rates to 3.75\%--4.00\% on 16 September (Federal Reserve, 2026a). The US 10-year Treasury yield closed at \textbf{5.3\% (5.292\%)} on 30 September (Tradeweb via Dow Jones Newswires, 2026). Under the time value of money, higher yields lower the present value of future profits and hit growth stocks. They also raise debt costs for power projects (40\% of our portfolio). Our choice: zero lira assets, 100\% USD exposure, and US rates as our main macro risk.
+
+% ============================================================================
+% SECTION 5
+% ============================================================================
+\section{Fundamental Analysis and Valuation of ASML (30 September 2026)}
+
+Company ratios apply to single stocks, not ETFs. We analyzed ASML using only US GAAP filings submitted to the US Securities and Exchange Commission (SEC) before 30 September 2026: FY2025 Form 6-K (28 January), Q1 outlook (15 April), and Q2/H1 2026 Form 6-K (15 July) (ASML Holding N.V., 2026a, 2026b, 2026c).
+
+\textbf{Fundamental Analysis:} In H1 2026, ASML sales grew \textbf{+17\%} (EUR 15.4 billion to EUR 18.1 billion). \textbf{Earnings Per Share (EPS)}---net profit divided by shares---rose \textbf{+24\%} (EUR 11.90 to EUR 14.74). On 15 July, management raised its 2026 sales outlook from EUR 36--40 billion to \textbf{EUR 43--45 billion}. In FY2025, \textbf{free cash flow} (cash left after capital spending) reached EUR 11 billion, and \textbf{Return on Equity (ROE)} (profit on shareholders' equity) reached 50\%. In Q2 2026, sales grew +21\% YoY with a 37\% \textbf{operating margin} (operating profit per 100 of sales).
+
+We compared ASML with three US chip-machine \textbf{peers}---Applied Materials, Lam Research, and KLA---using pre-30 September Form 8-K filings (Applied Materials, 2026; Lam Research, 2026; KLA Corporation, 2026). These firms are peers, not direct rivals: they build machines for other factory steps and serve the same customers.
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 4}{ASML vs. Chip-Machine Peers (SEC Filings Before 30 September 2026, US GAAP)}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} L{2.6cm} r r r r Y @{}}
+\toprule
+\textbf{Company} & \makecell[r]{\textbf{Sales Growth}\\\textbf{(Latest Q YoY)}} & \makecell[r]{\textbf{Op. Margin}\\\textbf{(Latest Q)}} & \makecell[r]{\textbf{ROE}\\\textbf{(Last FY)}} & \makecell[r]{\textbf{LT Debt /}\\\textbf{Equity}} & \textbf{Filing Date} \\
+\midrule
+\textbf{ASML} & \textbf{+21\%} & \textbf{37\%} & \textbf{50\%} & \textbf{0.09} & Form 6-K (28 Jan \& 15 Jul 2026) \\
+Applied Materials & +25\% & 34\% & 36\% & 0.32 & Form 8-K (13 Aug 2026), FY2025 \\
+Lam Research & +30\% & 37\% & 65\% & 0.30 & Form 8-K (29 Jul 2026), FY to Jun 2026 \\
+KLA & +15\% & 42\% & 87\% & 0.93 & Form 8-K (28 Jul 2026), FY to Jun 2026 \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: US SEC Form 6-K and 8-K filings (US GAAP). KLA operating margin and all ratios are our calculations.}
+\end{table}
+
+ASML is not first in every column. Lam and Applied grew sales faster. KLA posted a higher margin (42\%) and ROE (87\%), aided by heavy debt (0.93). ASML leads clearly on balance-sheet safety: \textbf{long-term debt-to-equity is just 0.09}, versus 0.30--0.93 for peers. Because every peer is strong, the sector supports our picks-and-shovels thesis.
+
+\textbf{Equity Valuation (Data, Calculation, Assumption, and Verdict):} We separate data, calculations, and assumptions openly:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Data:} On 30 September 2026, ASML closed at \textbf{USD 1,811.67} (Yahoo Finance, 2026a). That day's USD/TRY (49.0280) and EUR/TRY (55.5533) closes gave a cross rate of USD 1.133 per euro, or \textbf{EUR 1,599} per share. Reported GAAP actuals were FY2025 EPS EUR 24.73, H1 2025 EPS EUR 11.90, H1 2026 EPS EUR 14.74, 384.1 million shares (28 June 2026), net cash EUR 3.86 billion (including short-term investments), and H1 free cash flow $-$EUR 1.29 billion (ASML Holding N.V., 2026a, 2026c).
+    \item \textbf{Calculation (Trailing P/E = 58$\times$):} The \textbf{Price-to-Earnings (P/E) ratio} divides share price by annual EPS. Trailing 12-month EPS is $\text{EUR } 24.73 + 14.74 - 11.90 = \text{EUR } 27.57$. Dividing EUR 1,599 by EUR 27.57 gives a \textbf{trailing P/E of 58$\times$}.
+    \item \textbf{Assumption (2026 Forward P/E $\approx$ 45$\times$):} Taking the \textbf{EUR 44 billion} midpoint of ASML's EUR 43--45 billion outlook and keeping its \textbf{31\%} H1 net margin gives estimated 2026 EPS of \textbf{EUR 35.8} ($\sim$45\% EPS growth) and a \textbf{forward P/E of about 45$\times$}. Varying sales across EUR 43--45 billion and margins across 29\%--33\% yields \textbf{41$\times$--49$\times$}.
+    \item \textbf{Verdict (HOLD):} Paying $\sim$45$\times$ expected earnings for $\sim$45\% growth is fair, not cheap. We skipped peer P/E and a \textbf{Discounted Cash Flow (DCF)} model---discounting projected cash flows to today---because negative H1 free cash flow ($-$EUR 1.29 billion) is not a stable base. Valuation signals neither a bargain nor a sell. Our recommendation is \textbf{HOLD}.
+\end{itemize}
+
+% ============================================================================
+% SECTION 6
+% ============================================================================
+\section{Technical Analysis (2 December 2026)}
+
+Technical analysis acts as a decision-support tool to test whether charts agree with our thesis. From Investing.com daily closes (2 January -- 2 December 2026), we computed two indicators (Investing.com, 2026). \textbf{Simple Moving Averages (50-day and 200-day SMA)} track average closing prices to show trend direction. The \textbf{14-day Wilder Relative Strength Index (RSI)} scores momentum from 0 to 100 (above 70 overbought; below 30 oversold).
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 5}{Technical Trend and Momentum Signals on 2 December 2026}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} l r r r r Y @{}}
+\toprule
+\textbf{Asset} & \makecell[r]{\textbf{1 Oct -- 2 Dec}\\\textbf{Return (USD)}} & \makecell[r]{\textbf{vs. 50-Day}\\\textbf{SMA}} & \makecell[r]{\textbf{vs. 200-Day}\\\textbf{SMA}} & \makecell[r]{\textbf{14-Day}\\\textbf{RSI}} & \textbf{Read} \\
+\midrule
+ASML & $-$27.5\% & $-$17.0\% & $-$18.0\% & 38 & Downtrend, weak \\
+SOXX & $-$26.5\% & $-$13.2\% & $-$12.7\% & 47 & Downtrend \\
+NLR & $-$17.3\% & $-$8.7\% & $-$28.4\% & 47 & Long downtrend \\
+GRID & $-$9.5\% & $-$3.0\% & $-$9.0\% & 53 & Neutral \\
+KOID & $-$6.4\% & $-$0.3\% & $-$7.2\% & 54 & Neutral, near 50-day \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: Investing.com (2026) daily closes, 2 January -- 2 December 2026. Moving averages and 14-day Wilder RSI are our calculations.}
+\end{table}
+
+Short-term charts \textbf{contradict} our thesis. All five assets sat below their 50-day and 200-day averages on 2 December. Chips fell most: ASML $-$27.5\% and SOXX $-$26.5\%. ASML's RSI (38) is weak but above 30, giving no oversold buy signal. GRID (RSI 53) and KOID (RSI 54) stayed close to their 50-day averages, and no asset flashed RSI panic. The charts warn against rushing to buy more and support a patient \textbf{HOLD}.
+
+% ============================================================================
+% SECTION 7
+% ============================================================================
+\section{Portfolio Management Rules and Period Events (1 October -- 2 December 2026)}
+
+Making zero trades rests on two clear rules: (1) do not sell on a two-month price drop while fundamentals hold, and (2) rebalance only if a weight exits a \textbf{15\%--25\% band}. All six dates appear in \textbf{Appendix A (Investment Decision Log)}.
+
+Four steep drops were checked against these rules using only facts public on each date. On \textbf{14 October}, ASML reported Q3 sales up \textbf{+55\%} YoY and said demand beat its 2027--2028 supply capacity (ASML Holding N.V., 2026d, 2026e). Shares still fell $-$3.9\%. Because the business strengthened, the position stayed \textbf{HOLD}.
+
+On \textbf{22 October}, ASML fell $-$6.9\% with no ASML news. Peer Lam Research's CFO had cited supply-chain limits on its 21 October earnings call despite record sales (24/7 Wall St, 2026a). Supply limits reflect strong demand, not weak demand, so the \textbf{HOLD} rule held.
+
+On \textbf{5 November}, SOXX dropped \textbf{$-$12.1\%}---its worst day since March 2020---on AI spending doubts after the 3 November US elections (24/7 Wall St, 2026b). ASML's 14 October demand backlog showed physical demand had not changed. On \textbf{20 November}, fresh AI doubts cut SOXX another $-$10.6\% (MarketWatch via Morningstar, 2026), pushing the portfolio to its period low (\textbf{USD 15,055}). All weights stayed inside 15\%--25\%. On \textbf{2 December}, weights sat between 17.6\% (ASML) and 22.7\% (KOID), resulting in \textbf{NO REBALANCE}.
+
+% ============================================================================
+% SECTION 8
+% ============================================================================
+\section{Performance, Risk Measures, and Benchmark Comparison (1 October -- 2 December 2026)}
+
+Performance uses buy-and-hold math on Yahoo Finance daily closes (\texttt{fiyatlar.csv}) over 62 calendar days (44 US trading days / 43 daily returns) (Yahoo Finance, 2026b).
+
+\textbf{Dual-Currency Return:} Because TRY 1,000,000 went into dollars on 1 October, we report both USD and TRY results. In USD, our portfolio fell \textbf{$-$17.45\%} (USD 20,358.89 to \textbf{USD 16,806.69}). USD/TRY rose \textbf{+3.54\%} (49.12 to 50.86), softening our TRY loss to \textbf{$-$14.53\%} (TRY 1,000,000 to \textbf{TRY 854,713}). Asset prices drove the loss; a stronger dollar cushioned TRY return by 2.92 percentage points.
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 6}{Holding-Level Performance and Ending Weights (1 October -- 2 December 2026)}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} Y r r r r r r r @{}}
+\toprule
+\textbf{Asset} & \makecell[r]{\textbf{1 Oct}\\\textbf{(USD)}} & \makecell[r]{\textbf{2 Dec}\\\textbf{(USD)}} & \makecell[r]{\textbf{USD}\\\textbf{Return}} & \makecell[r]{\textbf{TRY}\\\textbf{Return}} & \makecell[r]{\textbf{2 Dec Value}\\\textbf{(USD)}} & \makecell[r]{\textbf{2 Dec Value}\\\textbf{(TRY)}} & \makecell[r]{\textbf{2 Dec}\\\textbf{Weight}} \\
+\midrule
+ASML & \$1,808.49 & \$1,311.45 & $-$27.5\% & $-$24.9\% & \$2,952.70 & 150,161 & 17.6\% \\
+SOXX & \$192.11 & \$141.16 & $-$26.5\% & $-$23.9\% & \$2,991.89 & 152,154 & 17.8\% \\
+NLR & \$102.75 & \$84.96 & $-$17.3\% & $-$14.4\% & \$3,366.80 & 171,220 & 20.0\% \\
+GRID & \$178.80 & \$161.77 & $-$9.5\% & $-$6.3\% & \$3,683.96 & 187,349 & 21.9\% \\
+KOID & \$35.96 & \$33.66 & $-$6.4\% & $-$3.1\% & \$3,811.35 & 193,828 & 22.7\% \\
+\midrule
+\textbf{Total} & --- & --- & \textbf{$-$17.45\%} & \textbf{$-$14.53\%} & \textbf{\$16,806.69} & \textbf{854,713} & \textbf{100.0\%} \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: Yahoo Finance (2026b) daily closes (\texttt{fiyatlar.csv}); USD/TRY 49.1186 on 1 Oct and 50.8555 on 2 Dec 2026. Values and weights use exact unit counts.}
+\end{table}
+
+\textbf{Risk Measures:} Against \textbf{SPY} (an S\&P 500 ETF) with a 4.03\% risk-free rate (US 13-week T-bill, \texttt{\^{}IRX}, 30 September), annualized volatility hit \textbf{49.7\%} (S\&P 500: \textbf{23.1\%}). Realized beta was \textbf{1.90}, close to our 2.0 forecast. Maximum drawdown reached \textbf{$-$28.4\%} (6 October peak USD 21,019 to 20 November trough USD 15,055; S\&P 500: \textbf{$-$11.5\%}). The \textbf{Sharpe ratio}---excess return over the risk-free rate per unit of volatility---was \textbf{$-$2.09} (S\&P 500: \textbf{$-$0.91}). With only 44 trading days, these annualized ratios carry weak statistical power.
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 7}{Benchmark and Alternative Comparison in Turkish Lira (1 October -- 2 December 2026, Capital TRY 1,000,000)}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} Y r r r r @{}}
+\toprule
+\textbf{Investment Option} & \makecell[r]{\textbf{Initial}\\\textbf{(TRY)}} & \makecell[r]{\textbf{2 Dec}\\\textbf{(TRY)}} & \makecell[r]{\textbf{TRY}\\\textbf{Return}} & \makecell[r]{\textbf{Gap vs.}\\\textbf{Our Portfolio}} \\
+\midrule
+TL Deposit (Policy Rate Assumption, Pre-Tax)* & 1,000,000 & 1,061,726 & +6.2\% & $-$20.7 pp ($-$207.0k) \\
+US Dollar (USD Cash) & 1,000,000 & 1,035,361 & +3.5\% & $-$18.1 pp ($-$180.6k) \\
+Euro (EUR Cash) & 1,000,000 & 1,000,648 & +0.1\% & $-$14.6 pp ($-$145.9k) \\
+BIST 100 Index & 1,000,000 & 906,817 & $-$9.3\% & $-$5.2 pp ($-$52.1k) \\
+Gold (in TRY) & 1,000,000 & 906,554 & $-$9.3\% & $-$5.2 pp ($-$51.8k) \\
+\midrule
+\textbf{Our Portfolio (in TRY)} & \textbf{1,000,000} & \textbf{854,713} & \textbf{$-$14.5\%} & \textbf{---} \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: Yahoo Finance (2026b). *Assumption: TL deposit uses the CBRT policy rate---37\% until 22 Oct (21 days) and 36\% afterward (41 days)---simple interest, 62 days, before tax (CBRT, 2026b).}
+\end{table}
+
+In lira, \textbf{cash won and every risky asset lost}. TL deposits (+6.2\%) and USD cash (+3.5\%) led, EUR stayed flat (+0.1\%), and BIST 100 and gold each fell $-$9.3\%. We finished last at $-$14.5\%, behind BIST 100 by 5.2 percentage points and behind TL deposits by \textbf{20.7 percentage points} ($\sim$TRY 207,000). \textbf{Opportunity cost} is the gain given up by not choosing the next best safe option; here, our short-term opportunity cost was about TRY 207,000.
+
+% ============================================================================
+% SECTION 9
+% ============================================================================
+\section{Final Macroeconomic Evaluation and Best \& Worst Decisions}
+
+We checked our 30 September macro expectations against actual results through 2 December 2026:
+
+\begin{table}[H]
+\singlespacing
+\tabletitle{Table 8}{Initial Macroeconomic Expectations vs. Actual Outcomes (30 September -- 2 December 2026)}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{} L{4.2cm} Y L{2.8cm} @{}}
+\toprule
+\textbf{Expectation on 30 Sep 2026} & \textbf{Actual Outcome by 2 Dec 2026} & \textbf{Result} \\
+\midrule
+Strong US economy keeps AI spending going & US Q3 GDP +4.3\% annualized (BEA, 2026b); ASML Q3 sales +55\%, yet chips fell & \textbf{Partly met} \\[3pt]
+US yields above 5\% hurt growth stocks & 10Y yield fell 5.29\% $\rightarrow$ 4.93\%; Fed held 3.75\%--4.00\% (28 Oct, two hike votes); chips still fell most & \textbf{Partly met} \textit{(not only rates)} \\[3pt]
+Grid and robot parts calmer than chips & GRID ($-$9.5\%) and KOID ($-$6.4\%) beat ASML ($-$27.5\%) and SOXX ($-$26.5\%) & \textbf{Met} \\[3pt]
+Türkiye: high inflation and rates persist & Oct CPI 29.8\% (Aug: 31.5\%); CBRT cut to 36\% (22 Oct); Q3 GDP +3.0\% YoY & \textbf{Met} \\[3pt]
+Lira keeps losing value & USD/TRY rose 49.12 $\rightarrow$ 50.86 (+3.5\%) from 1 Oct to 2 Dec & \textbf{Met} \\[3pt]
+Türkiye not worth the risk & BIST 100 fell $-$9.3\% in TRY, but we lost $-$14.5\% & \textbf{Not rewarded} \\
+\bottomrule
+\end{tabularx}}
+\tablenote{Source data: BEA (2026b), ASML (2026d), Federal Reserve (2026b), Tradeweb (2026), U.S. Treasury via StockMarketWatch (2026), TÜİK (2026d, 2026e), CBRT (2026b), and Yahoo Finance (2026b).}
+\end{table}
+
+Most macro calls matched the direction of events. Because US 10-year yields fell from 5.29\% to 4.93\% while chips dropped hardest, rates were not the only cause; hawkish Fed votes and AI spending doubts weighed heavily. Realized beta (1.90) matched our 2.0 forecast, while volatility jumped from 33\% to 49.7\%. Over two months, the risk we planned moved against us.
+
+\textbf{Best Decision (1 October):} Holding five bottlenecks instead of chips alone. An equal ASML-and-SOXX mix would have lost about \textbf{$-$27\%} in USD, versus our \textbf{$-$17.5\%} loss. GRID ($-$9.5\%) and KOID ($-$6.4\%) cut the damage.
+
+\textbf{Worst Decision (1 October):} Holding no defensive layer and no hedge. All capital sat in one AI theme. Average pairwise correlation jumped from \textbf{0.73} before launch to \textbf{0.86} during 1 October -- 2 December. Even our 40\% power weight offered no automatic safety. The main lesson is simple: \textbf{five holdings are not five different risks}. Measure what moves assets together, not how many tickers you hold.
+
+% ============================================================================
+% SECTION 10
+% ============================================================================
+\section{Data Sources, Methodology, and Transparency}
+
+Every figure in this report and in our 17-slide deck traces to a dated public source:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{Prices and FX:} \texttt{dokumantasyon/veri/fiyatlar.csv} and \texttt{portfoy\_baslangic\_v2.csv} hold Yahoo Finance daily closes (30 September -- 2 December 2026) for our five assets, SPY, USD/TRY, EUR/TRY, BIST 100, gold, and \texttt{\^{}IRX}. Pre-entry 12-month and 5-year series also come from Yahoo Finance. Technical averages (50/200-day SMA) and 14-day RSI use Investing.com daily closes (2 January -- 2 December 2026).
+    \item \textbf{Corporate, Macro, and Event Sources:} ASML and peer financials come strictly from pre-30 September US GAAP SEC filings (Form 6-K and 8-K), plus ASML's 14 October Q3 filing. Macro figures come from TÜİK, CBRT, ENAG, BEA, BLS, the Federal Reserve, Tradeweb, and the US Treasury. ETF details come from issuer pages and Charles Schwab (30 September 2026); sell-off catalysts come from dated reports (24/7 Wall St, MarketWatch via Morningstar, Utility Dive).
+    \item \textbf{Controls:} Entry sections (Sections 1--5) use only data published by 30 September 2026. Each Decision Log row uses only facts known on its date. Period-end sections (Sections 6--9) reflect the 2 December close. External \textbf{data}, our \textbf{calculations}, and explicit \textbf{assumptions} (ASML 2026 forward P/E; pre-tax TL deposit interest) stay clearly separated.
+\end{itemize}
+
+% ============================================================================
+% REFERENCES (APA 7)
+% ============================================================================
+\newpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+{\small\singlespacing
+\apaitem{24/7 Wall St. (2026a, October 22). \textit{Semiconductor stocks sell off after Lam Research CFO supply-chain remarks on October 21 earnings call}. \url{https://247wallst.com/}}
+\apaitem{24/7 Wall St. (2026b, November 6). \textit{Chip ETF SOXX drops 12.15\% on November 5 amid post-election AI spending doubts}. \url{https://247wallst.com/}}
+\apaitem{Applied Materials, Inc. (2026, August 13). \textit{Form 8-K: Third quarter fiscal 2026 financial results (quarter ended July 2026) and FY2025 summary}. U.S. Securities and Exchange Commission. \url{https://www.sec.gov/edgar/searchedgar/companysearch}}
+\apaitem{ASML Holding N.V. (2026a, January 28). \textit{Form 6-K: Q4 2025 and full-year 2025 financial results}. U.S. Securities and Exchange Commission. \url{https://www.sec.gov/edgar/searchedgar/companysearch}}
+\apaitem{ASML Holding N.V. (2026b, April 15). \textit{Q1 2026 financial results press release (full-year 2026 sales outlook EUR 36--40 billion)}. ASML Investor Relations. \url{https://www.asml.com/en/investors}}
+\apaitem{ASML Holding N.V. (2026c, July 15). \textit{Form 6-K: Q2 and half-year 2026 financial results and revised full-year 2026 outlook}. U.S. Securities and Exchange Commission. \url{https://www.sec.gov/edgar/searchedgar/companysearch}}
+\apaitem{ASML Holding N.V. (2026d, October 14). \textit{Form 6-K: Q3 2026 financial results}. U.S. Securities and Exchange Commission. \url{https://www.sec.gov/edgar/searchedgar/companysearch}}
+\apaitem{ASML Holding N.V. (2026e, October 14). \textit{Q3 2026 press release: Demand and 2027--2028 supply capacity outlook}. ASML Investor Relations. \url{https://www.asml.com/en/investors}}
+\apaitem{Board of Governors of the Federal Reserve System. (2026a, September 16). \textit{Federal Reserve issues FOMC statement (Target range raised to 3.75\%--4.00\%)}. \url{https://www.federalreserve.gov/newsevents/pressreleases.htm}}
+\apaitem{Board of Governors of the Federal Reserve System. (2026b, October 28). \textit{Federal Reserve issues FOMC statement (Target range maintained at 3.75\%--4.00\%, two dissenting votes for hike)}. \url{https://www.federalreserve.gov/newsevents/pressreleases.htm}}
+\apaitem{Bureau of Economic Analysis. (2026a, September 30). \textit{Gross domestic product, second quarter 2026 (third estimate)}. U.S. Department of Commerce. \url{https://www.bea.gov/data/gdp/gross-domestic-product}}
+\apaitem{Bureau of Economic Analysis. (2026b, November 25). \textit{Gross domestic product, third quarter 2026 (advance release October 29; second estimate November 25)}. U.S. Department of Commerce. \url{https://www.bea.gov/data/gdp/gross-domestic-product}}
+\apaitem{Bureau of Labor Statistics. (2026a, September 4). \textit{The employment situation --- August 2026}. U.S. Department of Labor. \url{https://www.bls.gov/news.release/empsit.toc.htm}}
+\apaitem{Bureau of Labor Statistics. (2026b, September 11). \textit{Consumer price index summary --- August 2026}. U.S. Department of Labor. \url{https://www.bls.gov/cpi/}}
+\apaitem{Central Bank of the Republic of Türkiye. (2026a, September 10). \textit{Press release on interest rates (One-week repo rate maintained at 37\%)}. \url{https://www.tcmb.gov.tr/}}
+\apaitem{Central Bank of the Republic of Türkiye. (2026b, October 22). \textit{Press release on interest rates (One-week repo rate reduced to 36\%)}. \url{https://www.tcmb.gov.tr/}}
+\apaitem{Charles Schwab. (2026, September 30). \textit{KOID ETF geographic allocation and regional exposure summary}. \url{https://www.schwab.com/}}
+\apaitem{Enflasyon Araştırma Grubu (ENAG). (2026, September 3). \textit{ENAGrup consumer price index (E-CPI) --- August 2026}. \url{https://enagrup.org/}}
+\apaitem{First Trust Advisors L.P. (2026). \textit{First Trust Nasdaq Clean Edge Smart Grid Infrastructure Index Fund (GRID) fund page}. \url{https://www.ftportfolios.com/etf/GRID}}
+\apaitem{Investing.com. (2026). \textit{Historical daily closing prices (ASML, SOXX, NLR, GRID, KOID), 2 January -- 2 December 2026}. \url{https://www.investing.com/}}
+\apaitem{iShares by BlackRock. (2026). \textit{iShares Semiconductor ETF (SOXX): NYSE Semiconductor Index (30 companies) fund page}. \url{https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf}}
+\apaitem{KLA Corporation. (2026, July 28). \textit{Form 8-K: Fourth quarter and fiscal year 2026 financial results (ended June 2026)}. U.S. Securities and Exchange Commission. \url{https://www.sec.gov/edgar/searchedgar/companysearch}}
+\apaitem{KraneShares. (2026). \textit{KraneShares Global Humanoid and Embodied Intelligence Index ETF (KOID) fund page}. \url{https://kraneshares.com/etf/koid/}}
+\apaitem{Lam Research Corporation. (2026, July 29). \textit{Form 8-K: Fourth quarter and fiscal year 2026 financial results (ended June 2026)}. U.S. Securities and Exchange Commission. \url{https://www.sec.gov/edgar/searchedgar/companysearch}}
+\apaitem{MarketWatch via Morningstar. (2026, November 20). \textit{Semiconductor stocks drop sharply on renewed AI spending doubts}. \url{https://www.morningstar.com/}}
+\apaitem{Tom's Hardware. (2026). \textit{ASML 2025 full-year results and sole extreme ultraviolet (EUV) lithography manufacturer overview}. \url{https://www.tomshardware.com/}}
+\apaitem{Tradeweb via Dow Jones Newswires. (2026, September 30). \textit{US 10-year Treasury benchmark yield closing quote (5.292\%)}. \url{https://www.tradeweb.com/}}
+\apaitem{Turkish Statistical Institute (TÜİK). (2026a, August 31). \textit{Labour force statistics, July 2026}. \url{https://data.tuik.gov.tr/}}
+\apaitem{Turkish Statistical Institute (TÜİK). (2026b, September 3). \textit{Consumer price index, August 2026}. \url{https://data.tuik.gov.tr/}}
+\apaitem{Turkish Statistical Institute (TÜİK). (2026c, September 3). \textit{Quarterly gross domestic product, Q2 2026}. \url{https://data.tuik.gov.tr/}}
+\apaitem{Turkish Statistical Institute (TÜİK). (2026d, November 3). \textit{Consumer price index, October 2026}. \url{https://data.tuik.gov.tr/}}
+\apaitem{Turkish Statistical Institute (TÜİK). (2026e, December 1). \textit{Quarterly gross domestic product, Q3 2026}. \url{https://data.tuik.gov.tr/}}
+\apaitem{U.S. Department of the Treasury via StockMarketWatch. (2026, November 30). \textit{Daily Treasury par yield curve rates (10-year yield 4.93\%)}. \url{https://home.treasury.gov/}}
+\apaitem{Utility Dive. (2026, August 3). \textit{Texas pauses pending data-center grid connection requests for review}. \url{https://www.utilitydive.com/}}
+\apaitem{VanEck Associates Corporation. (2026). \textit{VanEck Uranium and Nuclear ETF (NLR) fund page}. \url{https://www.vaneck.com/us/en/investments/uranium-nuclear-energy-etf-nlr/}}
+\apaitem{Yahoo Finance. (2026a). \textit{Historical daily adjusted closing prices, price indices, exchange rates, and yields (ASML, SOXX, NLR, GRID, KOID, \^{}GSPC, \^{}NDX, XU100.IS, USDTRY=X, EURTRY=X, \^{}TNX), 30 September 2021 -- 30 September 2026}. \url{https://finance.yahoo.com/}}
+\apaitem{Yahoo Finance. (2026b). \textit{Historical daily closing prices (ASML, SOXX, NLR, GRID, KOID, SPY, USDTRY=X, EURTRY=X, XU100.IS, GOLD\_USD\_OZ, \^{}IRX), 30 September 2026 -- 2 December 2026}. \url{https://finance.yahoo.com/}}
+}
+
+% ============================================================================
+% APPENDIX A
+% ============================================================================
+\newpage
+\section*{Appendix A: Investment Decision Log (1 October -- 2 December 2026)}
+\addcontentsline{toc}{section}{Appendix A: Investment Decision Log}
+
+\noindent\textit{Note.} Per project guidelines (\texttt{dokumantasyon/odev-belgesi.docx}), the Investment Decision Log is placed in Appendix A and excluded from the body word count.
+
+\subsection*{Summary Table}
+
+{\footnotesize\singlespacing\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} L{1.55cm} L{1.75cm} L{1.6cm} L{1.65cm} L{1.65cm} Y @{}}
+\toprule
+\textbf{Date} & \textbf{Action} & \textbf{Asset} & \textbf{Old Wt.} & \textbf{New Wt.} & \textbf{Reason} \\
+\midrule
+1 Oct 2026 & BUY & All five & 0\% each & 20\% each & Launch: TRY 1,000,000 (\$20,358.89), one equal position per AI bottleneck \\[3pt]
+14 Oct 2026 & HOLD & ASML & 20\% & 20\% & Q3 sales +55\% YoY; share fell $-$3.9\%; business grew stronger, no sale \\[3pt]
+22 Oct 2026 & HOLD & ASML, SOXX & No change & No change & ASML $-$6.9\% after Lam Research CFO supply remarks on 21 Oct; no ASML news \\[3pt]
+5 Nov 2026 & HOLD & All five & No change & No change & SOXX $-$12.1\% on post-election AI doubts; ASML 14 Oct confirmed 2027--28 demand \\[3pt]
+20 Nov 2026 & HOLD & All five & No change & No change & SOXX $-$10.6\% on new AI doubts; period low \$15,055; weights inside 15\%--25\% band \\[3pt]
+2 Dec 2026 & NO REBAL. & All five & 17.6\%--22.7\% & 17.6\%--22.7\% & Chips shrank, GRID \& KOID grew; all weights stayed inside 15\%--25\% band \\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Detailed Entries}
+
+\textbf{1. 1 October 2026 --- Portfolio Launch (BUY: ASML, SOXX, NLR, GRID, KOID)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textbf{What happened?} Data published by 30 September 2026 showed 31.5\% inflation and $-$15\% annual lira loss in Türkiye, a 5.3\% US 10-year yield, strong ASML fundamentals (50\% ROE, 0.09 debt-to-equity), and growth-aligned ASML valuation ($\sim$45$\times$ 2026 P/E).
+    \item \textbf{What was done?} Converted TRY 1,000,000 at USD/TRY 49.1186 into USD 20,358.89 and bought 20\% (TRY 200,000 / USD 4,071.78) of each holding.
+    \item \textbf{Why?} Equal weights capture all five AI bottlenecks without picking one winner, put 40\% in power (NLR + GRID), and remove lira currency risk for a 5+ year horizon.
+\end{itemize}
+
+\textbf{2. 14 October 2026 --- ASML Q3 Results (HOLD: ASML)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textbf{What happened?} ASML reported Q3 sales up +55\% year-over-year and stated that demand exceeded its 2027--2028 supply capacity (ASML Holding N.V., 2026d, 2026e), while shares closed $-$3.9\% lower.
+    \item \textbf{What was done?} Held the full ASML position.
+    \item \textbf{Why?} A one-day price dip after +55\% sales growth reflects short-term market expectations, not weaker fundamentals.
+\end{itemize}
+
+\textbf{3. 22 October 2026 --- Chip Sector Sell-Off (HOLD: ASML, SOXX)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textbf{What happened?} ASML fell $-$6.9\% with no ASML news after Lam Research's CFO mentioned supply-chain constraints on its 21 October earnings call (24/7 Wall St, 2026a).
+    \item \textbf{What was done?} Held ASML and SOXX without trimming.
+    \item \textbf{Why?} Supply limits at a peer point to strong industry demand rather than a demand drop; selling on sector mood breaks our rule.
+\end{itemize}
+
+\textbf{4. 5 November 2026 --- Post-Election Sell-Off (HOLD: All Five)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textbf{What happened?} SOXX fell $-$12.1\%---its worst day since March 2020---as markets doubted AI spending after the 3 November US elections (24/7 Wall St, 2026b).
+    \item \textbf{What was done?} Held all five positions.
+    \item \textbf{Why?} Prices fell, but physical demand for EUV machines, chips, power, and robots did not change; ASML's 14 October outlook confirmed strong 2027--2028 orders.
+\end{itemize}
+
+\textbf{5. 20 November 2026 --- Period Low (HOLD: All Five)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textbf{What happened?} New AI spending doubts pushed SOXX down $-$10.6\% (MarketWatch via Morningstar, 2026), bringing portfolio value to its period low of USD 15,055 ($-$28.4\% maximum drawdown).
+    \item \textbf{What was done?} Held all five positions with no shift to cash.
+    \item \textbf{Why?} All weights stayed inside the 15\%--25\% band, and selling at a sentiment trough would lock in temporary losses on a 5+ year plan.
+\end{itemize}
+
+\textbf{6. 2 December 2026 --- Period-End Weight Check (NO REBALANCE: All Five)}
+\begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
+    \item \textbf{What happened?} Market moves shifted weights to ASML 17.6\%, SOXX 17.8\%, NLR 20.0\%, GRID 21.9\%, and KOID 22.7\%.
+    \item \textbf{What was done?} Executed no rebalance.
+    \item \textbf{Why?} Every holding stayed inside the 15\%--25\% band, keeping our buy-and-hold rule intact with zero turnover.
+\end{itemize}
+
+\end{document}
