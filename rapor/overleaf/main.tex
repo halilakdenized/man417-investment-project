@@ -21,12 +21,16 @@
 \onehalfspacing
 \usepackage{parskip}
 
-% --- Graphics, Colors & Headers ---
+% --- Graphics, Charts, Colors & Headers ---
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \definecolor{hured}{HTML}{C8102E}
+\definecolor{navy}{HTML}{2B4C7E}
 \definecolor{darkgray}{HTML}{222222}
 \definecolor{mutedgray}{HTML}{555555}
+\definecolor{chartgrid}{HTML}{E0E0E0}
 
 \usepackage{fancyhdr}
 \pagestyle{fancy}
@@ -66,8 +70,9 @@
 % APA 7 Reference entry helper
 \newcommand{\apaitem}[1]{\par\noindent\hangindent=1.27cm\hangafter=1 #1\par\vspace{3pt}}
 
-% Table caption & note helpers (kept inside table float with table body)
+% Table & Figure caption/note helpers
 \newcommand{\tabletitle}[2]{\noindent\textbf{#1.} \textit{#2}\par\vspace{4pt}}
+\newcommand{\figuretitle}[2]{\noindent\textbf{#1.} \textit{#2}\par\vspace{6pt}}
 \newcommand{\tablenote}[1]{\vspace{4pt}\par\noindent\footnotesize\textit{Note.} #1\normalsize}
 
 \begin{document}
@@ -302,21 +307,108 @@ KOID & $-$6.4\% & $-$0.3\% & $-$7.2\% & 54 & Neutral, near 50-day \\
 \tablenote{Source data: Investing.com (2026) daily closes, 2 January -- 2 December 2026. Moving averages and 14-day Wilder RSI are our calculations.}
 \end{table}
 
-\begin{figure}[H]
-\singlespacing
-\tabletitle{Figure 1}{Relative Strength Index (14-Day) Across Portfolio Holdings, 2 December 2026}
-{\centering\includegraphics[width=0.92\textwidth]{assets/fig1-rsi-2dec2026.png}\par}
-\tablenote{Source data: Investing.com (2026) daily closes, 2 January -- 2 December 2026. 14-day Wilder RSI values are our calculations. Dashed lines mark oversold (30) and overbought (70) thresholds; dotted line marks neutral (50).}
-\end{figure}
-
-\begin{figure}[H]
-\singlespacing
-\tabletitle{Figure 2}{Price Deviation From 50-Day and 200-Day Moving Averages, 2 December 2026}
-{\centering\includegraphics[width=0.92\textwidth]{assets/fig2-sma-deviation-2dec2026.png}\par}
-\tablenote{Source data: Investing.com (2026) daily closes, 2 January -- 2 December 2026. Percentage deviations from 50-day and 200-day simple moving averages (SMA) are our calculations.}
-\end{figure}
-
 Short-term charts \textbf{contradict} our thesis (Figures 1 and 2). All five assets sat below their 50-day and 200-day averages on 2 December. Chips fell most: ASML $-$27.5\% and SOXX $-$26.5\%. ASML's RSI (38) is weak but above 30, giving no oversold buy signal. GRID (RSI 53) and KOID (RSI 54) stayed close to their 50-day averages, and no asset flashed RSI panic. The charts warn against rushing to buy more and support a patient \textbf{HOLD}.
+
+\begin{figure}[H]
+\singlespacing
+\figuretitle{Figure 1}{Price Deviation From 50-Day and 200-Day Moving Averages, 2 December 2026}
+{\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar=9pt,
+    bar width=13pt,
+    width=0.96\textwidth,
+    height=6.2cm,
+    ymin=-33, ymax=1,
+    ytick={0,-5,-10,-15,-20,-25,-30},
+    yticklabel={\pgfmathprintnumber{\tick}\%},
+    ylabel={Deviation from SMA (\%)},
+    ylabel style={font=\footnotesize\color{darkgray}},
+    symbolic x coords={ASML,SOXX,NLR,GRID,KOID},
+    xtick=data,
+    xtick style={draw=none},
+    xticklabel style={font=\footnotesize\bfseries\color{darkgray}},
+    yticklabel style={font=\footnotesize\color{mutedgray}},
+    enlarge x limits=0.14,
+    ymajorgrids=true,
+    grid style={dashed, chartgrid},
+    axis line style={mutedgray},
+    axis x line*=top,
+    axis y line*=left,
+    xticklabel pos=top,
+    legend style={
+        at={(0.5,-0.06)},
+        anchor=north,
+        draw=chartgrid,
+        fill=white,
+        font=\footnotesize,
+        legend columns=2,
+        /tikz/every even column/.append style={column sep=12pt}
+    },
+    nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=1]{\pgfplotspointmeta}\%},
+    every node near coord/.append style={
+        font=\fontsize{6.5}{7.5}\selectfont\color{darkgray},
+        anchor=north,
+        yshift=-2pt
+    }
+]
+\addplot[fill=hured!85, draw=hured, every node near coord/.append style={xshift=-1.5pt}] coordinates {
+    (ASML,-17.0) (SOXX,-13.2) (NLR,-8.7) (GRID,-3.0) (KOID,-0.3)
+};
+\addplot[fill=navy!85, draw=navy, every node near coord/.append style={xshift=1.5pt}] coordinates {
+    (ASML,-18.0) (SOXX,-12.7) (NLR,-28.4) (GRID,-9.0) (KOID,-7.2)
+};
+\legend{vs. 50-Day SMA, vs. 200-Day SMA}
+\end{axis}
+\end{tikzpicture}\par}
+\tablenote{Source data: Investing.com (2026) daily closes, 2 January -- 2 December 2026. Simple moving averages (50-day and 200-day SMA) are our calculations.}
+\end{figure}
+
+\begin{figure}[H]
+\singlespacing
+\figuretitle{Figure 2}{Relative Strength Index (14-Day) Across Portfolio Holdings, 2 December 2026}
+{\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=24pt,
+    width=0.96\textwidth,
+    height=6.0cm,
+    xmin=0.4, xmax=6.35,
+    ymin=0, ymax=85,
+    ytick={0,20,30,50,70,80},
+    ylabel={14-Day Wilder RSI},
+    ylabel style={font=\footnotesize\color{darkgray}},
+    xtick={1,2,3,4,5},
+    xticklabels={ASML,SOXX,NLR,GRID,KOID},
+    xtick style={draw=none},
+    xticklabel style={font=\footnotesize\bfseries\color{darkgray}},
+    yticklabel style={font=\footnotesize\color{mutedgray}},
+    ymajorgrids=true,
+    grid style={dotted, chartgrid},
+    axis line style={mutedgray},
+    axis x line*=bottom,
+    axis y line*=left,
+    nodes near coords,
+    every node near coord/.append style={
+        font=\footnotesize\bfseries\color{darkgray},
+        yshift=2pt
+    }
+]
+\addplot[fill=navy!82, draw=navy] coordinates {
+    (1,38) (2,47) (3,47) (4,53) (5,54)
+};
+% Reference thresholds: Overbought (70), Neutral (50), Oversold (30)
+\draw[dashed, hured, thick] (axis cs:0.4,70) -- (axis cs:6.3,70);
+\node[anchor=south east, font=\scriptsize\color{hured}] at (axis cs:6.3,70.8) {Overbought (70)};
+\draw[dotted, mutedgray, semithick] (axis cs:0.4,50) -- (axis cs:6.3,50);
+\node[anchor=south east, font=\scriptsize\color{mutedgray}] at (axis cs:6.3,50.8) {Neutral (50)};
+\draw[dashed, mutedgray, thick] (axis cs:0.4,30) -- (axis cs:6.3,30);
+\node[anchor=north east, font=\scriptsize\color{mutedgray}] at (axis cs:6.3,29.2) {Oversold (30)};
+\end{axis}
+\end{tikzpicture}\par}
+\tablenote{Source data: Investing.com (2026) daily closes, 2 January -- 2 December 2026. 14-day Wilder RSI values are our calculations. Values above 70 indicate overbought conditions; values below 30 indicate oversold conditions.}
+\end{figure}
 
 % ============================================================================
 % SECTION 7
@@ -338,28 +430,85 @@ On \textbf{5 November}, SOXX dropped \textbf{$-$12.1\%}---its worst day since Ma
 
 Performance uses buy-and-hold math on Yahoo Finance daily closes over 62 calendar days (44 US trading days / 43 daily returns) (Yahoo Finance, 2026b).
 
-\textbf{Dual-Currency Return:} Because TRY 1,000,000 went into dollars on 1 October, we report both USD and TRY results (Table 6). In USD, our portfolio fell \textbf{$-$17.45\%} (USD 20,358.89 to \textbf{USD 16,806.69}). USD/TRY rose \textbf{+3.54\%} (49.12 to 50.86), softening our TRY loss to \textbf{$-$14.53\%} (TRY 1,000,000 to \textbf{TRY 854,713}). Asset prices drove the loss; a stronger dollar cushioned TRY return by 2.92 percentage points.
+\textbf{Dual-Currency Return:} Because TRY 1,000,000 went into dollars on 1 October, we report both USD and TRY results (Figure 3). In USD, our portfolio fell \textbf{$-$17.45\%} (USD 20,358.89 to \textbf{USD 16,806.69}). USD/TRY rose \textbf{+3.54\%} (49.12 to 50.86), softening our TRY loss to \textbf{$-$14.53\%} (TRY 1,000,000 to \textbf{TRY 854,713}). Asset prices drove the loss; a stronger dollar cushioned TRY return by 2.92 percentage points.
+
+\begin{figure}[H]
+\singlespacing
+\figuretitle{Figure 3}{Portfolio Return in USD and TRY (1 October -- 2 December 2026)}
+{\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.96\textwidth,
+    height=6.8cm,
+    xmin=0, xmax=50,
+    ymin=-31, ymax=8,
+    ytick={5,0,-5,-10,-15,-20,-25,-30},
+    yticklabel={\pgfmathprintnumber{\tick}\%},
+    ylabel={Cumulative Return (\%)},
+    ylabel style={font=\footnotesize\color{darkgray}},
+    xtick={0,9,15,25,36,43},
+    xticklabels={1 Oct,14 Oct,22 Oct,5 Nov,20 Nov,2 Dec},
+    xticklabel style={font=\footnotesize\color{darkgray}},
+    yticklabel style={font=\footnotesize\color{mutedgray}},
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style={dotted, chartgrid},
+    axis line style={mutedgray},
+    axis x line*=bottom,
+    axis y line*=left,
+    legend style={
+        at={(0.02,0.06)},
+        anchor=south west,
+        draw=chartgrid,
+        fill=white,
+        font=\footnotesize,
+        legend cell align=left
+    }
+]
+% Zero reference line
+\draw[mutedgray, semithick] (axis cs:0,0) -- (axis cs:43,0);
+
+% TRY cumulative return (44 US trading days)
+\addplot[navy, very thick, dashed] coordinates {
+    (0,0.00) (1,1.98) (2,2.13) (3,3.41) (4,1.10) (5,-1.17) (6,-0.45) (7,-2.52)
+    (8,-3.01) (9,-6.72) (10,-6.74) (11,-8.56) (12,-8.11) (13,-8.15) (14,-6.51)
+    (15,-11.14) (16,-10.66) (17,-9.48) (18,-6.60) (19,-4.96) (20,-5.28) (21,-10.01)
+    (22,-11.36) (23,-10.16) (24,-12.22) (25,-18.82) (26,-16.05) (27,-11.08) (28,-11.95)
+    (29,-9.62) (30,-11.17) (31,-12.34) (32,-15.92) (33,-16.81) (34,-16.73) (35,-18.62)
+    (36,-23.88) (37,-17.34) (38,-20.26) (39,-20.92) (40,-17.95) (41,-16.34) (42,-14.01)
+    (43,-14.53)
+};
+\addlegendentry{TRY Return ($-$14.53\%)}
+
+% USD cumulative return (44 US trading days)
+\addplot[hured, very thick] coordinates {
+    (0,0.00) (1,1.98) (2,2.08) (3,3.24) (4,0.90) (5,-1.57) (6,-0.85) (7,-2.96)
+    (8,-3.45) (9,-7.26) (10,-7.50) (11,-9.30) (12,-8.94) (13,-9.01) (14,-7.46)
+    (15,-12.23) (16,-11.76) (17,-10.61) (18,-7.84) (19,-6.26) (20,-6.64) (21,-11.49)
+    (22,-12.87) (23,-11.72) (24,-13.78) (25,-20.31) (26,-17.79) (27,-12.86) (28,-13.88)
+    (29,-11.58) (30,-13.18) (31,-14.37) (32,-17.96) (33,-18.96) (34,-18.90) (35,-20.79)
+    (36,-26.05) (37,-19.72) (38,-22.59) (39,-23.33) (40,-20.62) (41,-19.10) (42,-16.90)
+    (43,-17.45)
+};
+\addlegendentry{USD Return ($-$17.45\%)}
+
+% End-point markers and labels
+\fill[navy] (axis cs:43,-14.53) circle (2pt);
+\node[anchor=west, font=\scriptsize\bfseries\color{navy}] at (axis cs:43.6,-13.8) {$-$14.53\%};
+\fill[hured] (axis cs:43,-17.45) circle (2pt);
+\node[anchor=west, font=\scriptsize\bfseries\color{hured}] at (axis cs:43.6,-18.2) {$-$17.45\%};
+
+% Trough annotation (20 Nov)
+\fill[hured] (axis cs:36,-26.05) circle (2pt);
+\node[anchor=north, fill=white, inner sep=1.5pt, font=\scriptsize\color{mutedgray}] at (axis cs:36,-26.9) {20 Nov low: $-$26.1\% USD};
+\end{axis}
+\end{tikzpicture}\par}
+\tablenote{Source data: Yahoo Finance (2026b) daily closes, 1 October -- 2 December 2026 (44 US trading days). Cumulative buy-and-hold returns in USD and TRY are our calculations.}
+\end{figure}
 
 \begin{table}[H]
 \singlespacing
-\tabletitle{Table 6}{Portfolio Return in USD and TRY (1 October -- 2 December 2026)}
-{\footnotesize\setlength{\tabcolsep}{6pt}
-\begin{tabularx}{\textwidth}{@{} Y r r r r @{}}
-\toprule
-\textbf{Metric} & \textbf{1 Oct 2026} & \textbf{2 Dec 2026} & \makecell[r]{\textbf{Absolute}\\\textbf{Change}} & \makecell[r]{\textbf{Period Return}\\\textbf{/ Move}} \\
-\midrule
-Portfolio Value (USD) & \$20,358.89 & \$16,806.69 & $-$\$3,552.20 & \textbf{$-$17.45\%} \\
-USD/TRY Exchange Rate & 49.1186 & 50.8555 & +1.7369 & \textbf{+3.54\%} \\
-\midrule
-\textbf{Portfolio Value (TRY)} & \textbf{TRY 1,000,000} & \textbf{TRY 854,713} & \textbf{$-$TRY 145,287} & \textbf{$-$14.53\%} \\
-\bottomrule
-\end{tabularx}}
-\tablenote{Source data: Yahoo Finance (2026b) daily closes, 1 October -- 2 December 2026 (62 calendar days / 44 US trading days). Buy-and-hold calculation; a stronger US dollar cushioned TRY return by +2.92 percentage points relative to USD return.}
-\end{table}
-
-\begin{table}[H]
-\singlespacing
-\tabletitle{Table 7}{Holding-Level Performance and Ending Weights (1 October -- 2 December 2026)}
+\tabletitle{Table 6}{Holding-Level Performance and Ending Weights (1 October -- 2 December 2026)}
 {\footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabularx}{\textwidth}{@{} Y r r r r r r r @{}}
 \toprule
@@ -381,7 +530,7 @@ KOID & \$35.96 & \$33.66 & $-$6.4\% & $-$3.1\% & \$3,811.35 & 193,828 & 22.7\% \
 
 \begin{table}[H]
 \singlespacing
-\tabletitle{Table 8}{Benchmark and Alternative Comparison in Turkish Lira (1 October -- 2 December 2026, Capital TRY 1,000,000)}
+\tabletitle{Table 7}{Benchmark and Alternative Comparison in Turkish Lira (1 October -- 2 December 2026, Capital TRY 1,000,000)}
 {\footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabularx}{\textwidth}{@{} Y r r r r @{}}
 \toprule
@@ -410,7 +559,7 @@ We checked our 30 September macro expectations against actual results through 2 
 
 \begin{table}[H]
 \singlespacing
-\tabletitle{Table 9}{Initial Macroeconomic Expectations vs. Actual Outcomes (30 September -- 2 December 2026)}
+\tabletitle{Table 8}{Initial Macroeconomic Expectations vs. Actual Outcomes (30 September -- 2 December 2026)}
 {\footnotesize\setlength{\tabcolsep}{5pt}
 \begin{tabularx}{\textwidth}{@{} L{4.2cm} Y L{2.8cm} @{}}
 \toprule

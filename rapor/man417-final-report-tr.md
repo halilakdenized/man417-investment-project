@@ -150,19 +150,7 @@ Teknik analiz, grafiklerin tezimizle uyuşup uyuşmadığını sınayan bir kara
 
 *Not.* Kaynak veri: Investing.com (2026) günlük kapanışları, 2 Ocak – 2 Aralık 2026. Hareketli ortalamalar ve 14 günlük Wilder RSI kendi hesaplamamızdır.
 
-**Şekil 1.** *Portföy Varlıklarında 14 Günlük Göreceli Güç Endeksi (RSI), 2 Aralık 2026*
-
-![Relative Strength Index (14-Day) Across Portfolio Holdings, 2 December 2026](overleaf/assets/fig1-rsi-2dec2026.png)
-
-*Not.* Kaynak veri: Investing.com (2026) günlük kapanışları, 2 Ocak – 2 Aralık 2026. 14 günlük Wilder RSI değerleri kendi hesaplamamızdır. Kesikli çizgiler aşırı satım (30) ve aşırı alım (70) eşiklerini, noktalı çizgi nötr (50) düzeyini gösterir.
-
-**Şekil 2.** *50 Günlük ve 200 Günlük Hareketli Ortalamalardan Fiyat Sapması, 2 Aralık 2026*
-
-![Price Deviation From 50-Day and 200-Day Moving Averages, 2 December 2026](overleaf/assets/fig2-sma-deviation-2dec2026.png)
-
-*Not.* Kaynak veri: Investing.com (2026) günlük kapanışları, 2 Ocak – 2 Aralık 2026. 50 günlük ve 200 günlük basit hareketli ortalamalardan (SMA) yüzdelik sapmalar kendi hesaplamamızdır.
-
-Kısa vadeli grafikler tezimizle **çelişir** (Şekil 1 ve Şekil 2). 2 Aralık'ta beş varlığın tamamı hem 50 günlük hem 200 günlük ortalamasının altındaydı. En sert düşüş çiplerde yaşandı: ASML −%27,5 ve SOXX −%26,5. ASML'nin RSI değeri (38) zayıf ama 30'un üzerindedir; dolayısıyla aşırı satım alım sinyali vermez. GRID (RSI 53) ve KOID (RSI 54) 50 günlük ortalamalarına yakın kaldı ve hiçbir varlık RSI paniği göstermedi. Grafikler aceleyle ek alım yapmama uyarısı verir ve sabırlı bir **HOLD** duruşunu destekler.
+Kısa vadeli grafikler tezimizle **çelişir**. 2 Aralık'ta beş varlığın tamamı hem 50 günlük hem 200 günlük ortalamasının altındaydı. En sert düşüş çiplerde yaşandı: ASML −%27,5 ve SOXX −%26,5. ASML'nin RSI değeri (38) zayıf ama 30'un üzerindedir; dolayısıyla aşırı satım alım sinyali vermez. GRID (RSI 53) ve KOID (RSI 54) 50 günlük ortalamalarına yakın kaldı ve hiçbir varlık RSI paniği göstermedi. Grafikler aceleyle ek alım yapmama uyarısı verir ve sabırlı bir **HOLD** duruşunu destekler.
 
 ---
 
@@ -182,19 +170,9 @@ Dört sert düşüş, yalnızca o tarihte kamuya açık olan bilgilerle bu kural
 
 Performans, 62 takvim günü (44 ABD işlem günü / 43 günlük getiri) boyunca Yahoo Finance günlük kapanışları üzerinde al-tut hesabıyla ölçüldü (Yahoo Finance, 2026b).
 
-**Çift Para Birimli Getiri:** ₺1.000.000 tutarındaki sermaye 1 Ekim'de dolara geçtiği için hem USD hem TL sonuçlarını raporluyoruz (Tablo 6). Dolar bazında portföyümüz **−%17,45** geriledi ($20.358,89'dan **$16.806,69**'a). USD/TRY **+%3,54** yükselerek (49,12'den 50,86'ya) TL kaybımızı **−%14,53**'e yumuşattı (₺1.000.000'den **₺854.713**'e). Kaybın kaynağı varlık fiyatları oldu; güçlenen dolar ise TL getirisini 2,92 yüzde puan destekledi.
+**Çift Para Birimli Getiri:** ₺1.000.000 tutarındaki sermaye 1 Ekim'de dolara geçtiği için hem USD hem TL sonuçlarını raporluyoruz. Dolar bazında portföyümüz **−%17,45** geriledi ($20.358,89'dan **$16.806,69**'a). USD/TRY **+%3,54** yükselerek (49,12'den 50,86'ya) TL kaybımızı **−%14,53**'e yumuşattı (₺1.000.000'den **₺854.713**'e). Kaybın kaynağı varlık fiyatları oldu; güçlenen dolar ise TL getirisini 2,92 yüzde puan destekledi.
 
-**Tablo 6.** *USD ve TL Bazında Portföy Getirisi (1 Ekim – 2 Aralık 2026)*
-
-| Gösterge | 1 Eki 2026 | 2 Ara 2026 | Mutlak Değişim | Dönem Getirisi / Hareketi |
-|---|---:|---:|---:|---:|
-| Portföy Değeri (USD) | $20.358,89 | $16.806,69 | −$3.552,20 | **−%17,45** |
-| USD/TRY Döviz Kuru | 49,1186 | 50,8555 | +1,7369 | **+%3,54** |
-| **Portföy Değeri (TL)** | **₺1.000.000** | **₺854.713** | **−₺145.287** | **−%14,53** |
-
-*Not.* Kaynak veri: Yahoo Finance (2026b) günlük kapanışları, 1 Ekim – 2 Aralık 2026 (62 takvim günü / 44 ABD işlem günü). Al-tut hesabıdır; güçlenen ABD doları TL getirisini USD getirisine kıyasla +2,92 yüzde puan yumuşatmıştır.
-
-**Tablo 7.** *Varlık Bazlı Performans ve Dönem Sonu Ağırlıkları (1 Ekim – 2 Aralık 2026)*
+**Tablo 6.** *Varlık Bazlı Performans ve Dönem Sonu Ağırlıkları (1 Ekim – 2 Aralık 2026)*
 
 | Varlık | 1 Eki Fiyatı (USD) | 2 Ara Fiyatı (USD) | USD Getiri | TL Getiri | 2 Ara Değeri (USD) | 2 Ara Değeri (TL) | 2 Ara Ağırlık |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -209,7 +187,7 @@ Performans, 62 takvim günü (44 ABD işlem günü / 43 günlük getiri) boyunca
 
 **Risk Ölçüleri:** **SPY** (bir S&P 500 ETF'si) ve %4,03 risksiz faiz oranına (ABD 13 haftalık Hazine bonosu, ^IRX, 30 Eylül) göre yıllıklandırılmış volatilite **%49,7** oldu (S&P 500: **%23,1**). Gerçekleşen beta **1,90** ile 2,0 tahminimize yakın çıktı. Maksimum düşüş **−%28,4** seviyesine ulaştı (6 Ekim zirvesi $21.019'dan 20 Kasım dibi $15.055'e; S&P 500: **−%11,5**). Risksiz faizin üzerindeki getiriyi birim volatiliteye bölen **Sharpe oranı** **−2,09** olarak gerçekleşti (S&P 500: **−0,91**). Yalnızca 44 işlem günüyle bu yıllıklandırılmış oranların istatistiksel gücü zayıftır.
 
-**Tablo 8.** *Türk Lirası Bazında Endeks ve Alternatif Yatırım Karşılaştırması (1 Ekim – 2 Aralık 2026, Sermaye ₺1.000.000)*
+**Tablo 7.** *Türk Lirası Bazında Endeks ve Alternatif Yatırım Karşılaştırması (1 Ekim – 2 Aralık 2026, Sermaye ₺1.000.000)*
 
 | Yatırım Seçeneği | Başlangıç Değeri (TL) | 2 Ara Değeri (TL) | TL Getiri | Portföyümüzle Fark |
 |---|---:|---:|---:|---:|
@@ -230,7 +208,7 @@ TL bazında **nakit kazandı ve tüm riskli varlıklar kaybetti**. TL mevduat (+
 
 30 Eylül makro beklentilerimizi 2 Aralık 2026'ya kadar gerçekleşen sonuçlarla karşılaştırdık:
 
-**Tablo 9.** *Başlangıç Makroekonomik Beklentileri ve Gerçekleşen Sonuçlar (30 Eylül – 2 Aralık 2026)*
+**Tablo 8.** *Başlangıç Makroekonomik Beklentileri ve Gerçekleşen Sonuçlar (30 Eylül – 2 Aralık 2026)*
 
 | 30 Eyl 2026 Beklentisi | 2 Ara 2026 İtibarıyla Gerçekleşme | Sonuç |
 |---|---|---|
