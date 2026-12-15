@@ -150,7 +150,19 @@ Technical analysis acts as a decision-support tool to test whether charts agree 
 
 *Note.* Source data: Investing.com (2026) daily closes, 2 January – 2 December 2026. Moving averages and 14-day Wilder RSI are our calculations.
 
-Short-term charts **contradict** our thesis. All five assets sat below their 50-day and 200-day averages on 2 December. Chips fell most: ASML −27.5% and SOXX −26.5%. ASML's RSI (38) is weak but above 30, giving no oversold buy signal. GRID (RSI 53) and KOID (RSI 54) stayed close to their 50-day averages, and no asset flashed RSI panic. The charts warn against rushing to buy more and support a patient **HOLD**.
+**Figure 1.** *Relative Strength Index (14-Day) Across Portfolio Holdings, 2 December 2026*
+
+![Relative Strength Index (14-Day) Across Portfolio Holdings, 2 December 2026](overleaf/assets/fig1-rsi-2dec2026.png)
+
+*Note.* Source data: Investing.com (2026) daily closes, 2 January – 2 December 2026. 14-day Wilder RSI values are our calculations. Dashed lines mark oversold (30) and overbought (70) thresholds; dotted line marks neutral (50).
+
+**Figure 2.** *Price Deviation From 50-Day and 200-Day Moving Averages, 2 December 2026*
+
+![Price Deviation From 50-Day and 200-Day Moving Averages, 2 December 2026](overleaf/assets/fig2-sma-deviation-2dec2026.png)
+
+*Note.* Source data: Investing.com (2026) daily closes, 2 January – 2 December 2026. Percentage deviations from 50-day and 200-day simple moving averages (SMA) are our calculations.
+
+Short-term charts **contradict** our thesis (Figures 1 and 2). All five assets sat below their 50-day and 200-day averages on 2 December. Chips fell most: ASML −27.5% and SOXX −26.5%. ASML's RSI (38) is weak but above 30, giving no oversold buy signal. GRID (RSI 53) and KOID (RSI 54) stayed close to their 50-day averages, and no asset flashed RSI panic. The charts warn against rushing to buy more and support a patient **HOLD**.
 
 ---
 
@@ -170,9 +182,19 @@ On **5 November**, SOXX dropped **−12.1%**—its worst day since March 2020—
 
 Performance uses buy-and-hold math on Yahoo Finance daily closes over 62 calendar days (44 US trading days / 43 daily returns) (Yahoo Finance, 2026b).
 
-**Dual-Currency Return:** Because TRY 1,000,000 went into dollars on 1 October, we report both USD and TRY results. In USD, our portfolio fell **−17.45%** (USD 20,358.89 to **USD 16,806.69**). USD/TRY rose **+3.54%** (49.12 to 50.86), softening our TRY loss to **−14.53%** (TRY 1,000,000 to **TRY 854,713**). Asset prices drove the loss; a stronger dollar cushioned TRY return by 2.92 percentage points.
+**Dual-Currency Return:** Because TRY 1,000,000 went into dollars on 1 October, we report both USD and TRY results (Table 6). In USD, our portfolio fell **−17.45%** (USD 20,358.89 to **USD 16,806.69**). USD/TRY rose **+3.54%** (49.12 to 50.86), softening our TRY loss to **−14.53%** (TRY 1,000,000 to **TRY 854,713**). Asset prices drove the loss; a stronger dollar cushioned TRY return by 2.92 percentage points.
 
-**Table 6.** *Holding-Level Performance and Ending Weights (1 October – 2 December 2026)*
+**Table 6.** *Portfolio Return in USD and TRY (1 October – 2 December 2026)*
+
+| Metric | 1 Oct 2026 | 2 Dec 2026 | Absolute Change | Period Return / Move |
+|---|---:|---:|---:|---:|
+| Portfolio Value (USD) | $20,358.89 | $16,806.69 | −$3,552.20 | **−17.45%** |
+| USD/TRY Exchange Rate | 49.1186 | 50.8555 | +1.7369 | **+3.54%** |
+| **Portfolio Value (TRY)** | **₺1,000,000** | **₺854,713** | **−₺145,287** | **−14.53%** |
+
+*Note.* Source data: Yahoo Finance (2026b) daily closes, 1 October – 2 December 2026 (62 calendar days / 44 US trading days). Buy-and-hold calculation; a stronger US dollar cushioned TRY return by +2.92 percentage points relative to USD return.
+
+**Table 7.** *Holding-Level Performance and Ending Weights (1 October – 2 December 2026)*
 
 | Asset | 1 Oct Price (USD) | 2 Dec Price (USD) | USD Return | TRY Return | 2 Dec Value (USD) | 2 Dec Value (TRY) | 2 Dec Weight |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -187,7 +209,7 @@ Performance uses buy-and-hold math on Yahoo Finance daily closes over 62 calenda
 
 **Risk Measures:** Against **SPY** (an S&P 500 ETF) with a 4.03% risk-free rate (US 13-week T-bill, ^IRX, 30 September), annualized volatility hit **49.7%** (S&P 500: **23.1%**). Realized beta was **1.90**, close to our 2.0 forecast. Maximum drawdown reached **−28.4%** (6 October peak USD 21,019 to 20 November trough USD 15,055; S&P 500: **−11.5%**). The **Sharpe ratio**—excess return over the risk-free rate per unit of volatility—was **−2.09** (S&P 500: **−0.91**). With only 44 trading days, these annualized ratios carry weak statistical power.
 
-**Table 7.** *Benchmark and Alternative Comparison in Turkish Lira (1 October – 2 December 2026, Capital TRY 1,000,000)*
+**Table 8.** *Benchmark and Alternative Comparison in Turkish Lira (1 October – 2 December 2026, Capital TRY 1,000,000)*
 
 | Investment Option | Initial Value (TRY) | 2 Dec Value (TRY) | TRY Return | Gap vs. Our Portfolio |
 |---|---:|---:|---:|---:|
@@ -208,7 +230,7 @@ In lira, **cash won and every risky asset lost**. TL deposits (+6.2%) and USD ca
 
 We checked our 30 September macro expectations against actual results through 2 December 2026:
 
-**Table 8.** *Initial Macroeconomic Expectations vs. Actual Outcomes (30 September – 2 December 2026)*
+**Table 9.** *Initial Macroeconomic Expectations vs. Actual Outcomes (30 September – 2 December 2026)*
 
 | Expectation on 30 Sep 2026 | Actual Outcome by 2 Dec 2026 | Result |
 |---|---|---|
